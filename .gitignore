@@ -1,0 +1,5 @@
+.env
+venv/
+LOG.txt
+sales.csv
+Orange Data Engineer Technical Assessment.pdf
