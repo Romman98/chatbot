@@ -9,7 +9,7 @@ def get_connection():
     return mysql.connector.connect( 
         user="root", 
         password="password", 
-        host="localhost", 
+        host="db", 
         database="sales" 
     ) 
 

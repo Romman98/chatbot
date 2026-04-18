@@ -1,7 +1,11 @@
 from openai import OpenAI
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
-client = OpenAI()
+api_key = os.getenv("OPENAI_API_KEY")
+client = OpenAI(api_key=api_key)
 
 def generate_answer(question, result):
     prompt = f"""
@@ -34,10 +38,10 @@ def generate_sql(question):
     - NO markdown (no ```)
 
     Database schema:
-    customers(CustomerID, CustomerName, Segment)
-    orders(OrderID, CustomerID, ProductID, price)
-    products(ProductID, Category, Subcategory, ProductName)
-    shipment(OrderID, OrderDate, ShipDate, ShipMode, CustomerID, Country, City, State, PostalCode, Region, TotalPrice)
+    Customers(CustomerID, CustomerName, Segment)
+    Orders(OrderID, CustomerID, ProductID, price)
+    Products(ProductID, Category, Subcategory, ProductName)
+    Shipment(OrderID, OrderDate, ShipDate, ShipMode, CustomerID, Country, City, State, PostalCode, Region, TotalPrice)
 
     Question:
     {question}

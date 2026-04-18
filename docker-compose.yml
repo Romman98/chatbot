@@ -1,0 +1,47 @@
+services:
+
+  localstack:
+    image: romman1998/chatbot-localstack:1.0.0
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - LOCALSTACK_AUTH_TOKEN=""
+
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: sales
+    ports:
+      - "3307:3306"
+
+  etl:
+    image: romman1998/chatbot-etl:1.0.0
+    depends_on:
+      - db
+      - localstack
+    environment:
+      - DB_USER=root
+      - DB_PASSWORD=password
+      - DB_HOST=db
+      - DB_NAME=sales
+
+  api:
+    image: romman1998/chatbot-api:1.0.0
+    depends_on:
+      - db
+    environment:
+      - OPENAI_API_KEY=""
+    ports:
+      - "8000:8000"
+
+  ui:
+    image: romman1998/chatbot-frontend:1.0.0
+    depends_on:
+      - api
+    ports:
+      - "8502:8501"
+
+
+

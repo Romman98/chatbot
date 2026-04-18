@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-API_URL = "http://localhost:8000/query"
+API_URL = "http://api:8000/query"
 
 st.set_page_config(page_title="Data Assistant", layout="wide")
 

@@ -1,5 +1,6 @@
 import mysql.connector
 from dotenv import load_dotenv
+import time
 import os
 
 load_dotenv()
@@ -11,13 +12,24 @@ mysql_database = os.getenv("DB_NAME")
 
 
 def get_connection():
-    return mysql.connector.connect(
-        user=mysql_user,
-        password=mysql_password,
-        host=mysql_host,
-        database=mysql_database
-    )
- 
+    for i in range(10):
+        try:
+            conn = mysql.connector.connect(
+                user=mysql_user,
+                password=mysql_password,
+                host=mysql_host,
+                database=mysql_database,
+                port=3306
+            )
+            print("Connected to DB ✅")
+            return conn
+        except Exception as e:
+            print(f"DB not ready... retrying ({i})")
+            time.sleep(3)
+
+    raise Exception("Could not connect to DB")
+
+
 def open_connection():
     cnx = get_connection()
     cursor = cnx.cursor()

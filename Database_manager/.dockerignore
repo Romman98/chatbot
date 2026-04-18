@@ -1,0 +1,7 @@
+env 
+__pycache__
+venv
+.env
+.dockerignore
+LOG.txt
+Orange Data Engineer Technical Assessment.pdf

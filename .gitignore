@@ -4,3 +4,4 @@ LOG.txt
 sales.csv
 Orange Data Engineer Technical Assessment.pdf
 __pycache__
+.gitignore
