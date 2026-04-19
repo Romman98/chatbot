@@ -27,7 +27,7 @@ for i in range(10):
     except Exception as e:
         print(f"S3 not ready... retrying ({i})")
         time.sleep(10)
-
+else:
     raise Exception("Could not connect to S3")
 
 
@@ -46,17 +46,9 @@ print("Inserting data into DB...")
 
 for _, row in df.iterrows():
     order_id = row["Order ID"]
-    order_date = row["Order Date"]
-    ship_date = row["Ship Date"]
-    ship_mode = row["Ship Mode"]
     customer_id = row["Customer ID"]
     customer_name = row["Customer Name"]
     segment = row["Segment"]
-    country = row["Country"]
-    city = row["City"]
-    state = row["State"]
-    postal_code = row["Postal Code"]
-    region = row["Region"]
     product_id = row["Product ID"]
     category = row["Category"]
     subcategory = row["Sub-Category"]
@@ -79,14 +71,27 @@ for _, row in df.iterrows():
 
 print("Inserting shipment data into DB...")
 
+def date_converter(date):
+    day = date.split("/")[0]
+    month = date.split("/")[1]
+    year = date.split("/")[2]
+    
+    new_date = f"{year}-{month}-{day}"
+    return new_date
+    
+
 for _, row in df.drop_duplicates("Order ID").iterrows():
     order_id = str(row["Order ID"])
 
+    order_date =  date_converter(row["Order Date"]) # dd.mm.yyyy
+    ship_date =  date_converter(row["Ship Date"]) # dd.mm.yyyy
+    
+
     insert_shipment(
         order_id,
-        row["Order Date"],
-        row["Ship Date"],
-        row["Ship Mode"],
+        order_date,
+        ship_date,
+        row["Ship Mode"], 
         row["Customer ID"],
         row["Country"],
         row["City"],
@@ -99,3 +104,4 @@ for _, row in df.drop_duplicates("Order ID").iterrows():
     )
 
 close_connection(cnx, cursor)
+
